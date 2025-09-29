@@ -1,0 +1,156 @@
+/* style.css - layout básico e sidebar colapsável */
+:root{
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 72px;
+  --bg: #f4f6f8;
+  --accent: #0b69ff;
+  --card: #fff;
+  --muted: #6b7280;
+}
+
+/* reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#111827;
+  display:flex;
+  min-height:100vh;
+}
+
+/* hidden checkbox */
+.nav-toggle{ position: absolute; left: -9999px; }
+
+/* sidebar */
+.sidebar{
+  position:fixed;
+  left:0; top:0; bottom:0;
+  width:var(--sidebar-width);
+  background: linear-gradient(180deg,#08306b 0%, #0b69ff 100%);
+  color:white;
+  padding:18px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition: width .22s ease;
+  overflow:hidden;
+  z-index:50;
+}
+
+/* collapsed state */
+.nav-toggle:checked + .sidebar {
+  width: var(--sidebar-collapsed);
+}
+
+/* brand */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px;
+}
+.brand .toggle-btn{
+  cursor:pointer;
+  display:inline-block;
+  width:36px;height:36px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.08);
+  text-align:center;
+  line-height:36px;
+  font-weight:700;
+  color:#fff;
+}
+.brand .brand-name{
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:0.2px;
+}
+
+/* menu */
+.menu{
+  list-style:none;
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:6px;
+}
+.menu li a{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:8px;
+  color:rgba(255,255,255,0.95);
+  text-decoration:none;
+  font-size:0.95rem;
+}
+.menu li a:hover{ background: rgba(255,255,255,0.06); }
+
+/* footer */
+.sidebar-footer{ margin-top:auto; padding:8px 12px; font-size:0.8rem; color: rgba(255,255,255,0.75) }
+
+/* collapse: hide text when checked */
+.nav-toggle:checked + .sidebar .brand-name,
+.nav-toggle:checked + .sidebar .menu li a{
+  white-space:nowrap;
+  overflow:hidden;
+}
+.nav-toggle:checked + .sidebar .brand-name { display:none; }
+.nav-toggle:checked + .sidebar .menu li a { justify-content:center; padding-left:0; padding-right:0; }
+
+/* main content area */
+.main {
+  margin-left: var(--sidebar-width);
+  padding: 28px;
+  width: calc(100% - var(--sidebar-width));
+  transition: margin-left .22s ease, width .22s ease;
+}
+
+/* when collapsed */
+.nav-toggle:checked ~ .main {
+  margin-left: var(--sidebar-collapsed);
+  width: calc(100% - var(--sidebar-collapsed));
+}
+
+/* header area inside main */
+.header-row{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
+.header-row h1{ font-size:1.25rem; }
+
+/* simple cards */
+.cards{ display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+.card{
+  background:var(--card);
+  border-radius:10px;
+  padding:16px;
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+}
+.card h3{ font-size:0.95rem; margin-bottom:8px; color:var(--muted) }
+.card p{ font-size:1.8rem; font-weight:700; margin-top:6px }
+
+/* table basic */
+.table{ width:100%; border-collapse:collapse; margin-top:16px; background:var(--card); border-radius:8px; overflow:hidden; box-shadow:0 6px 20px rgba(15,23,42,0.06) }
+.table thead th{ text-align:left; padding:10px 12px; background: #f8fafc; color:var(--muted); font-weight:600 }
+.table tbody td{ padding:10px 12px; border-top:1px solid #eef2f7 }
+
+/* responsive */
+@media (max-width:800px){
+  .sidebar{ position:fixed; z-index:100; transform: translateX(-100%); transition: transform .18s ease; }
+  .nav-toggle:checked + .sidebar { transform: translateX(0); width:240px; }
+  .main { margin-left:0; width:100%; padding:12px; }
+}
+
+/* botão simples reutilizável */
+.btn{
+  display:inline-block;
+  padding:8px 12px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-weight:600;
+  box-shadow: 0 6px 16px rgba(11,105,255,0.14);
+}
+.btn:hover{ opacity:0.92; transform: translateY(-1px); transition: .12s; }
+

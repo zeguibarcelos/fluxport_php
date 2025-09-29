@@ -1,0 +1,35 @@
+# Composer dependencies
+/vendor/
+
+# Node dependencies (caso use npm/yarn)
+node_modules/
+
+# Cache / logs
+*.log
+.cache/
+tmp/
+*.tmp
+
+# Configurações locais (não versionar)
+.env
+.env.local
+.env.*.local
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# PHPUnit
+.phpunit.result.cache
+
+# Coverage reports
+coverage/
+.clover.xml
+
+# Build / artefatos
+/build/
